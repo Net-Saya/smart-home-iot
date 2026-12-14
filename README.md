@@ -2,7 +2,7 @@
 
 A university project exploring an Internet of Things (IoT) smart-home solution. The system is intended to help residents monitor their home, control connected devices, automate routine actions, improve comfort, and use energy more efficiently.
 
-> **Project status:** Initial business context and requirements documentation. Hardware, communication protocol, cloud platform, and implementation details are to be confirmed by the project team.
+> **Project status:** Initial business context and architecture documentation. Hardware, communication protocol, cloud platform, and implementation details are to be confirmed by the project team.
 
 ## Project goals
 
@@ -17,6 +17,9 @@ A university project exploring an Internet of Things (IoT) smart-home solution. 
 - [Business context, use cases and user stories](BUSINESS_CONTEXT.md)
 - [Functional and non-functional requirements](docs/REQUIREMENTS.md)
 - [Proposed system architecture](docs/ARCHITECTURE.md)
+- [C4 Architecture — System Context and Container diagrams](docs/C4_ARCHITECTURE.md)
+  - [System Context source](docs/c4/system-context.mmd)
+  - [Container source](docs/c4/container.mmd)
 
 ## Initial scope
 
@@ -37,4 +40,4 @@ Add the names and responsibilities of project members here.
 
 ## Notes
 
-This repository currently contains the project's initial planning documentation. Do not treat proposed architecture choices as implemented features until they are verified in the code.
+The architecture and technology choices documented in this repository are proposals until they are verified against the implemented code.
