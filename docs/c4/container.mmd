@@ -1,21 +1,29 @@
 C4Container
     title Container Diagram - Smart Home IoT
 
-    Person(resident, "Resident", "Uses the dashboard to monitor the home and control devices.")
-    Person(admin, "Home administrator", "Manages device registration and system configuration.")
+    Person(resident, "Resident", "Monitors the home and controls devices.")
+    Person(admin, "Home administrator", "Manages devices and system configuration.")
 
-    System_Ext(devices, "Connected IoT devices", "Temperature/motion sensors and controllable lights or actuators.")
+    System_Ext(devices, "Connected IoT devices", "Temperature/motion sensors and controllable lights.")
 
     System_Boundary(system, "Smart Home IoT") {
-        Container(web, "Web Dashboard", "Browser-based web application (technology TBD)", "Displays device status and sensor readings; provides controls and automation settings.")
-        Container(api, "Smart Home Backend", "Backend application/service (runtime TBD)", "Authenticates and authorizes users, exposes the API, processes telemetry, maintains device state, and evaluates automation rules.")
-        Container(broker, "MQTT Broker", "MQTT broker (e.g. Mosquitto; proposed)", "Routes telemetry, events, and commands between the backend and connected devices.")
-        ContainerDb(db, "Smart Home Database", "Relational database (engine TBD)", "Stores users, device metadata, latest known state, and automation rules.")
+        Container(web, "Web Dashboard", "Web application (technology TBD)", "Shows device status and readings; provides controls and automation settings.")
+        Container(api, "Smart Home Backend", "Backend service (runtime TBD)", "Provides the API, access control, telemetry processing, device state, and automation rules.")
+        Container(broker, "MQTT Broker", "MQTT broker (Mosquitto is a candidate)", "Routes sensor events and device commands.")
+        ContainerDb(db, "Smart Home Database", "Relational database (engine TBD)", "Stores users, devices, latest state, and automation rules.")
     }
 
-    Rel(resident, web, "Uses")
-    Rel(admin, web, "Uses to administer the system")
-    Rel(web, api, "Requests status; sends control actions and rule changes", "HTTPS / JSON (proposed)")
-    Rel(api, db, "Reads and writes users, devices, state, and rules", "SQL (proposed)")
-    Rel(api, broker, "Publishes commands; subscribes to telemetry and events", "MQTT")
-    Rel(devices, broker, "Publishes readings/events; receives device commands", "MQTT")
+    Rel_D(resident, web, "Uses")
+    Rel_D(admin, web, "Administers")
+    Rel_R(web, api, "API requests", "HTTPS / JSON")
+    Rel_R(api, broker, "Publishes / subscribes", "MQTT")
+    Rel_R(api, db, "Reads / writes", "SQL")
+    Rel_D(devices, broker, "Telemetry / commands", "MQTT")
+
+    UpdateRelStyle(resident, web, $textColor="#FFFFFF", $lineColor="#E2E8F0", $offsetX="-25", $offsetY="-10")
+    UpdateRelStyle(admin, web, $textColor="#FFFFFF", $lineColor="#E2E8F0", $offsetX="25", $offsetY="-10")
+    UpdateRelStyle(web, api, $textColor="#FFFFFF", $lineColor="#E2E8F0", $offsetY="-25")
+    UpdateRelStyle(api, broker, $textColor="#FFFFFF", $lineColor="#E2E8F0", $offsetY="-25")
+    UpdateRelStyle(api, db, $textColor="#FFFFFF", $lineColor="#E2E8F0", $offsetY="25")
+    UpdateRelStyle(devices, broker, $textColor="#FFFFFF", $lineColor="#E2E8F0", $offsetX="30", $offsetY="0")
+    UpdateLayoutConfig($c4ShapeInRow="4", $c4BoundaryInRow="1")
