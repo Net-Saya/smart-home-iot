@@ -1,13 +1,18 @@
 C4Context
     title System Context - Smart Home IoT
 
-    Person(resident, "Resident", "Monitors home conditions, controls devices, and configures automation.")
-    Person(admin, "Home administrator", "Registers devices and manages system access and configuration.")
+    Person(resident, "Resident", "Monitors the home and controls connected devices.")
+    Person(admin, "Home administrator", "Manages devices, users, and configuration.")
 
-    System(smartHome, "Smart Home IoT", "A home automation system for monitoring sensors, controlling compatible devices, and running user-defined rules.")
+    System(smartHome, "Smart Home IoT", "Monitors sensors, controls compatible devices, and runs automation rules.")
 
-    System_Ext(devices, "Connected IoT devices", "Temperature and motion sensors publish readings/events; compatible lights and actuators receive commands.")
+    System_Ext(devices, "Connected IoT devices", "Temperature and motion sensors; controllable lights and actuators.")
 
-    Rel(resident, smartHome, "Views status, controls devices, and manages automation")
-    Rel(admin, smartHome, "Configures users, devices, and automation")
-    Rel(smartHome, devices, "Exchanges sensor telemetry, events, and device commands", "MQTT or device protocol (proposed)")
+    Rel_R(resident, smartHome, "Uses")
+    Rel_R(admin, smartHome, "Administers")
+    Rel_R(smartHome, devices, "Telemetry and commands", "MQTT / device protocol (proposed)")
+
+    UpdateRelStyle(resident, smartHome, $textColor="#FFFFFF", $lineColor="#E2E8F0", $offsetY="-25")
+    UpdateRelStyle(admin, smartHome, $textColor="#FFFFFF", $lineColor="#E2E8F0", $offsetY="25")
+    UpdateRelStyle(smartHome, devices, $textColor="#FFFFFF", $lineColor="#E2E8F0", $offsetY="-25")
+    UpdateLayoutConfig($c4ShapeInRow="3", $c4BoundaryInRow="1")
