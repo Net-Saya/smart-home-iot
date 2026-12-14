@@ -1,0 +1,13 @@
+C4Context
+    title System Context - Smart Home IoT
+
+    Person(resident, "Resident", "Monitors home conditions, controls devices, and configures automation.")
+    Person(admin, "Home administrator", "Registers devices and manages system access and configuration.")
+
+    System(smartHome, "Smart Home IoT", "A home automation system for monitoring sensors, controlling compatible devices, and running user-defined rules.")
+
+    System_Ext(devices, "Connected IoT devices", "Temperature and motion sensors publish readings/events; compatible lights and actuators receive commands.")
+
+    Rel(resident, smartHome, "Views status, controls devices, and manages automation")
+    Rel(admin, smartHome, "Configures users, devices, and automation")
+    Rel(smartHome, devices, "Exchanges sensor telemetry, events, and device commands", "MQTT or device protocol (proposed)")
